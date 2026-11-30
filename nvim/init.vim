@@ -4,6 +4,8 @@ colorscheme smau-gui
 " set showtabline=2
 set laststatus=2
 
+set statuscolumn=%s%=%l\ │\ 
+
 " Hybrid line numbering
 set number
 set relativenumber

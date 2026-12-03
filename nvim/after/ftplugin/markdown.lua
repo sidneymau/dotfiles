@@ -1,0 +1,3 @@
+-- Tell neovim to switch back to normal syntax after the lua-based Markdown
+-- plugin has been sourced...
+vim.bo.syntax = "markdown"

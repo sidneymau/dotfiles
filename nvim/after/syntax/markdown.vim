@@ -13,3 +13,10 @@ syn region markdownCodeBlock matchgroup=markdownCodeDelimiter start="^\s*\z(\~\{
 
 " https://vi.stackexchange.com/a/38111
 syn match markdownBlockquote "^> .*"
+
+" syn keyword markdownTodo TODO FIXME NOTE XXX
+syn match markdownTodo /\CTODO/
+syn match markdownTodo /\CFIXME/
+syn match markdownTodo /\CNOTE/
+syn match markdownTodo /\CXXX/
+hi def link markdownTodo Todo

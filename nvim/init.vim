@@ -5,6 +5,8 @@ colorscheme smau-gui
 set laststatus=2
 
 set statuscolumn=%s%=%l\ │\ 
+" Reserve 5 chars for the line number, then ' | '
+" set statuscolumn=%s%=%5l\ │\ 
 
 " Hybrid line numbering
 set number
@@ -26,6 +28,7 @@ set cursorline
 
 " Indentation
 set autoindent
+set copyindent
 " set smartindent
 
 " Undo file
@@ -42,10 +45,8 @@ set clipboard+=unnamedplus
 " "* to paste from elsewhere
 
 " Enable filetype plugin
-filetype plugin on
-
-" Recognize filetype and indent accordingly
-filetype plugin indent on " enabled by default
+" filetype plugin on
+" filetype plugin indent on
 
 " Show hidden characters
 " set listchars=tab:>—,trail:-

@@ -22,7 +22,7 @@ local function show_popup(buf)
     -- title = "Dict",
     relative = "cursor",
     width = 80,
-    height = 24,
+    height = 12,
     row = 1,
     col = 0,
     anchor = "NW",
@@ -34,7 +34,8 @@ end
 -- Look up the definition of the word under the cursor
 function DictionaryLookup()
   local word = vim.fn.expand("<cword>")
-  local file = assert(io.popen("dict -d wn " .. word, "r"))
+  local escaped = vim.fn.shellescape(word)
+  local file = assert(io.popen("dict -d wn " .. escaped .. " 2>&1", "r"))
   local definition = assert(file:read("*a"))
   file:close()
   show_popup(create_buf(definition))

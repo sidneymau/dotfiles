@@ -162,7 +162,4 @@ hi! link WildMenu Visual
 hi! link Title Normal
 
 hi! link NormalFloat Normal
-" hi! link FloatBorder
-" hi! link FloatShadow
-" hi! link FloatShadowThrough
-" hi! link FloatTitle Normal
+hi FloatTitle gui=bold

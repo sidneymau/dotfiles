@@ -6,8 +6,6 @@ local function create_buf(message)
 
   local lines = vim.split(message, "\n", { plain = true })
   for i, line in ipairs(lines) do
-    -- local stripped = line:gsub("\27%[[0-9;]+m", "")
-    -- vim.api.nvim_buf_set_lines(buf, i - 1, i, false, { stripped })
     vim.api.nvim_buf_set_lines(buf, i - 1, i, false, { line })
   end
 
@@ -17,9 +15,9 @@ local function create_buf(message)
 end
 
 -- Show a popup window with the given buffer
-local function show_popup(buf)
+local function show_popup(word, buf)
   vim.g.popup_window = vim.api.nvim_open_win(buf, true, {
-    -- title = "Dict",
+    title = word,
     relative = "cursor",
     width = 80,
     height = 12,
@@ -34,12 +32,11 @@ end
 -- Look up the definition of the word under the cursor
 function DictionaryLookup()
   local word = vim.fn.expand("<cword>")
-  local escaped = vim.fn.shellescape(word)
-  local file = assert(io.popen("dict -d wn " .. escaped .. " 2>&1", "r"))
-  local definition = assert(file:read("*a"))
-  file:close()
-  show_popup(create_buf(definition))
+  local result = vim.system({'dict', word}, {text=true}):wait()
+  local definition = result.stdout .. result.stderr
+  show_popup(word, create_buf(definition))
 end
+
 
 -- 
 

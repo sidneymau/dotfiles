@@ -1,10 +1,9 @@
-font.family : Latin Modern Math
-font.serif: C059
-font.sans-serif: Nimbus Sans
-font.cursive: Z003
-font.fantasy: Z003
-font.monospace: Nimbus Mono PS
-
+font.family : serif
+font.serif: Latin Modern Math, C059, TeX Gyre Schola
+font.sans-serif: Nimbus Sans, TeX Gyre Heros
+font.cursive: Z003, TeX Gyre Chorus
+font.fantasy: Z003, TeX Gyre Chorus
+font.monospace: Nimbus Mono PS, TeX Gyre Cursor
 
 mathtext.fontset: custom
 # mathtext.bf: sans:bold
